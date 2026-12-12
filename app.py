@@ -25,8 +25,8 @@ tabs = st.tabs(["Overview", "Live optimization", "Performance study", "About alg
 with tabs[0]:
     st.subheader("Karwar → Madgaon demo corridor")
     stations = pd.DataFrame({"Station":["Karwar","Asnoti","Loliem","Canacona","Balli","Madgaon"],
-                             "Distance (km)":[0,18,37,55,76,96]})
-    st.plotly_chart(px.line(stations, x="Distance (km)", y=[0]*6, markers=True,
+                             "Distance (km)":[0,18,37,55,76,96], "Track":[0]*6})
+    st.plotly_chart(px.line(stations, x="Distance (km)", y="Track", markers=True,
                             hover_name="Station", title="Illustrative single-track corridor"),
                     use_container_width=True)
     st.dataframe(stations, hide_index=True, use_container_width=True)
